@@ -153,7 +153,7 @@ SecurityEvent
 | order by TimeGenerated desc
 ```
 
-- ![alt text](Screenshots/persistence-check.png)
+![alt text](Screenshots/persistence-check.png)
 
 From the screenshot above, no suspicious running processes were found, just local system services running.
 
