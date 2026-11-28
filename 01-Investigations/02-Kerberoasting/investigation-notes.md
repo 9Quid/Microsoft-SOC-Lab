@@ -90,7 +90,7 @@ SecurityEvent
 | order by TimeGenerated desc
 ```
 
-- ![alt text](Screenshots/4769-rc4-ticket.png)
+![alt text](Screenshots/4769-rc4-ticket.png)
 
 ### Analysis
 
