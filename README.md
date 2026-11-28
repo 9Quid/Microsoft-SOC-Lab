@@ -16,7 +16,7 @@ This repository documents my attempt to answer those questions by building and o
 
 Active Directory and Entra ID feed Microsoft Defender XDR, which feeds Microsoft Sentinel, where detections are investigated.
 
-The goal isn't just to generate alerts — it's to understand the full lifecycle:
+The goal isn't just to generate alerts, it's to understand the full lifecycle:
 
 **Activity → Detection → Investigation → Response → Case Management → Lessons Learned**
 
@@ -29,7 +29,7 @@ reference, and health-check validation.
 
 ### [`01-Investigations/`](01-Investigations/)
 
-Case studies, each following the same process — alert, evidence collection,
+Case studies, each following the same process; alert, evidence collection,
 investigation, assessment, response.
 
 | Investigation |
