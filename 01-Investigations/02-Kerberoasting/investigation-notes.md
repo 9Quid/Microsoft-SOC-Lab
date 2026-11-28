@@ -1,4 +1,4 @@
-# Kerberoasting Investigation
+# Kerberoasting: attack, detection and remediation case study
 
 ## Case Details
 
@@ -108,12 +108,12 @@ The captured service ticket was tested offline using Hashcat and the test succes
 
 ![alt text](Screenshots/cracked-svc-ticket.png)
 
-### Evidence 3 — Credential Validation
+### Evidence 2 — Credential Validation
 
 The recovered credentials were then tested against the domain controller.
 
 SMB    192.168.1.9    445    9QUID-SERVER
-[+] 9quid.local\svc-sqlservice:WeakServicePassword123!
+[+] 9quid.local\svc-sqlservice:WeakServicePassword****
 
 This confirmed that:
 
@@ -123,7 +123,7 @@ The weakness was exploitable and not merely theoretical.
 
 The offline recovery and the successful authentication provided two separate forms of evidence confirming that the service account credentials had been compromised.
 
-### Evidence 4 - Tracking Service Account Logon Activity (Event 4624) in Sentinel
+### Evidence 3 - Tracking Service Account Logon Activity (Event 4624) in Sentinel
 
 ```
 SecurityEvent 
@@ -138,9 +138,11 @@ SecurityEvent
 
 Looking at the screenshot above, it can be confirmed that there was a successful logon(EventID=4624), for the compromised svc-sqlservice on 25/09/2026 at 22:54:28.961 UTC and 26/09/2026 at 00:35:27.567 UTC coming from IP address 192.168.1.50 with a logon type 3 which indicates network logon via SMB
 
-### Evidence 5 - Analyzing Execution & Persistence
+### Evidence 4 - Analyzing Execution & Persistence
 
-Next, I needed to verify if the attacker established persistence or executed a malicious payload by checking for Newly Installed Services (Event 4697)
+Attackers who gain valid credentials often install a service to keep access or run a payload. I searched for service installations on 9QUID-SERVER between 25 Sep 16:00 and 26 Sep 02:00 UTC, the window from the first alert to the last logon as svc-sqlservice.
+
+Every service installed in that window was a known Windows or vendor service, running from a standard system path and installed by SYSTEM, not by svc-sqlservice or jmiles. No service pointed to a temp folder, a user profile or an unusual executable.
 
 ```
 SecurityEvent 
@@ -155,8 +157,7 @@ SecurityEvent
 
 ![alt text](Screenshots/persistence-check.png)
 
-From the screenshot above, no suspicious running processes were found, just local system services running.
-
+From the screenshot above, no evidence of persistence through service installation.
 
 ## Findings
 
@@ -178,7 +179,7 @@ From the screenshot above, no suspicious running processes were found, just loca
 
 ### Ruled Out
 
-- Persistence via malicious service installation (Evidence 5 — all reviewed services resolved to legitimate, expected executables)
+- Persistence via malicious service installation (Evidence 4 — all reviewed services resolved to legitimate, expected executables)
 
 ---
 
